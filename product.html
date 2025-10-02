@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroMart - Product Page</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      line-height: 1.6;
+    }
+/* Import font at top of CSS file */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 15px 0;
+  z-index: 1000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #00bcd4;
+  transform: translateY(-2px);
+}
+
+/* Scroll effect */
+nav.scrolled {
+  background-color: #222;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+
+    .hero {
+      padding: 160px 20px 60px;
+      background: linear-gradient(to right, #1976d2, #64b5f6);
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      width: 260px;
+      height: 300px;
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      padding: 15px;
+    }
+
+    .flip-card-front img {
+      width: 100px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .flip-card-front h3 {
+      font-size: 1.1rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .info-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #1976d2;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .buy-btn {
+      background-color: #0d47a1;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: #222;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .search-bar {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input[type="text"] {
+      padding: 10px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-bar input[type="text"]:focus {
+      border-color: #1976d2;
+      box-shadow: 0 0 5px rgba(25, 118, 210, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product.html">Product</a></li>
+      <li><a href="deal.html">New Arrivals & Deals</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>Welcome to ElectroMart</h1>
+    <p>Your one-stop tech shop!</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Search products..." oninput="searchProducts(this.value)" />
+    </div>
+  </section>
+
+<section id="smartphones" class="section">
+  <h1> OUR TOP 5 PRODUCTS </h1>
+  <h2>Smartphones</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://images.samsung.com/is/image/samsung/p6pim/ie/sm-a546blgceub/gallery/ie-galaxy-a54-5g-sm-a546-sm-a546blgceub-535797479?$624_624_PNG$" alt="Phone 1" />
+          <h3>Samsung Galaxy A54</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Samsung Galaxy A54: 6.4\ AMOLED, Exynos 1380, 5000mAh')">i</button>
+          <h3>Samsung Galaxy A54</h3>
+          <p>$349</p>
+          <button class="buy-btn" onclick="buyProduct('Samsung Galaxy A54')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://m.media-amazon.com/images/I/619m8rLBQSL.UF1000,1000_QL80.jpg" alt="Phone 2" />
+          <h3>iPhone 13 pro max</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('iPhone 13 pro max: A15 Bionic, 6.1\ Super Retina XDR, 3240mAh')">i</button>
+          <h3>iPhone 13 pro max</h3>
+          <p>$799</p>
+          <button class="buy-btn" onclick="buyProduct('iPhone 13 pro max')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+        <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://i02.appmifile.com/324_operator_in/03/03/2023/de94b40a14b8e329c491e7a4b752635f.jpg" alt="Phone 3" />
+          <h3>Xiaomi 13 Pro</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Xiaomi 13 Pro: 6.73\ AMOLED, Snapdragon 8 Gen 2 processor, 4820mAh')">i</button>
+          <h3>Xiaomi 13 Pro</h3>
+          <p>$850</p>
+          <button class="buy-btn" onclick="buyProduct('Xiaomi 13 Pro')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+        <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://oasis.opstatics.com/content/dam/oasis/page/2023/cn/12/12-green.png" alt="Phone 4" />
+          <h3> OnePlus 12</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert(' OnePlus 12: 6.7\ AMOLED, Snapdragon 8 Gen 2+,50MP + 48MP dual cameras, 5000mAh')">i</button>
+          <h3> OnePlus 12</h3>
+          <p>$670</p>
+          <button class="buy-btn" onclick="buyProduct(' OnePlus 12')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+        <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.assuredzone.com/ph/wp-content/uploads/sites/10/2023/02/Realme-GT-Neo-5-240W.jpg" alt="Phone 5" />
+          <h3> Realme GT 5</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert(' Realme GT 5: 6.4\ AMOLED, Snapdragon 8+ Gen 1, 64MP + 8MP + 2MP cameras, 4500mAh')">i</button>
+          <h3> Realme GT 5</h3>
+          <p>$474</p>
+          <button class="buy-btn" onclick="buyProduct(' Realme GT 5')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="laptops" class="section">
+  <h2>Laptops</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/inspiron-notebooks/14-2-in-1-7440-intel/media-gallery/notebook-inspiron-14-7440-t-ice-blue-gallery-17.psd?fmt=png-alpha&pscan=auto&scl=1&hei=804&wid=1336&qlt=100,1&resMode=sharp2&size=1336,804&chrss=full" alt="Laptop 1" />
+          <h3>Dell Inspiron</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Dell Inspiron: i5 12th Gen, 8GB RAM, 512GB SSD')">i</button>
+          <h3>Dell Inspiron</h3>
+          <p>$599</p>
+          <button class="buy-btn" onclick="buyProduct('Dell Inspiron')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-og-202503?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1739216814915" alt="Laptop 2" />
+          <h3>MacBook Air (M4, 2025)</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('MacBook Air (M4, 2025): Apple M3 Pro chip , 24GB RAM, 512GB - 2 TB SSD')">i</button>
+          <h3>MacBook Air (M4, 2025)</h3>
+          <p>$2000</p>
+          <button class="buy-btn" onclick="buyProduct('MacBook Air (M4, 2025)')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://p2-ofp.static.pub//fes/cms/2025/05/13/og514gl00gqxqjuxi4ke33wol459ts187967.png" alt="Laptop 3" />
+          <h3>Lenovo ThinkBook Plus Rollable (Gen 6)</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Lenovo ThinkBook Plus Rollable (Gen 6): Intel Ultra‑7 CPU, 32 GB RAM, AI‑boosted NPU 512GB SSD')">i</button>
+          <h3>Lenovo ThinkBook Plus Rollable (Gen 6)</h3>
+          <p>$3,299</p>
+          <button class="buy-btn" onclick="buyProduct('Lenovo ThinkBook Plus Rollable (Gen 6)')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://hp.widen.net/content/eqjbvjnbwg/webp/eqjbvjnbwg.png?w=320&h=240&dpi=72&color=ffffff00" alt="Laptop 4" />
+          <h3>HP Chromebook Plus</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('HP Chromebook Plus 15.6‑inch: i5 12th Gen, 8GB RAM, 512GB SSD')">i</button>
+          <h3>HP Chromebook Plus</h3>
+          <p>$550</p>
+          <button class="buy-btn" onclick="buyProduct('HP Chromebook Plus 15.6‑inch')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://in.store.asus.com/media/catalog/product/g/u/gu605mi_mv_mz_eclips_gry_1zone_rgb_rvsd_1_.jpg" alt="Laptop 5" />
+          <h3> ASUS ROG Zephyrus G16</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert(' ASUS ROG Zephyrus G16: i9 14th Gen, 32GB RAM,1 TB PCIe Gen 4 SSD')">i</button>
+          <h3> ASUS ROG Zephyrus G16</h3>
+          <p>$2,300</p>
+          <button class="buy-btn" onclick="buyProduct(' ASUS ROG Zephyrus G16')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="smartwatches" class="section">
+  <h2>Smartwatches</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://idestiny.in/wp-content/uploads/2024/10/Apple_Watch_SE_LTE_40mm_Starlight_Aluminum_Starlight_Sport_Band_PDP_Images_Position-1__en-IN.jpg" alt="Watch 1" />
+          <h3>Apple Watch SE 10</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Apple Watch SE: Retina Display, Heart Rate Monitor, GPS')">i</button>
+          <h3>Apple Watch SE</h3>
+          <p>$399</p>
+          <button class="buy-btn" onclick="buyProduct('Apple Watch SE')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://images.samsung.com/is/image/samsung/p6pim/in/2307/gallery/in-galaxy-watch6-classic-r965-469944-sm-r965fzsains-537406435?$684_547_PNG$" alt="Watch 2" />
+          <h3>Samsung Galaxy Watch 6 Classic</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Samsung Galaxy Watch 6 Classic: Rotating bezel, advanced health sensors, Android compatibilit, 400 mAh, 1.5 GB ')">i</button>
+          <h3>Samsung Galaxy Watch 6 Classic</h3>
+          <p>$449</p>
+          <button class="buy-btn" onclick="buyProduct('Samsung Galaxy Watch 6 Classic')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://lh3.googleusercontent.com/HVPyrEYxdA91mpTW4Mn4I-kEHruFkM_Glz_o5ywxHgqxz1kR3S8gzI-o9o8zvhwaxwbQ6edow9FOQsTjzQG6iD85YwQgIaaybBM=w626" alt="Watch 3" />
+          <h3>Google Pixel Watch 2</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Google Pixel Watch 2:Fitbit integration, Google Assistant, LTE option, 32 GB internal')">i</button>
+          <h3>Google Pixel Watch 2</h3>
+          <p>$349</p>
+          <button class="buy-btn" onclick="buyProduct('Google Pixel Watch 2')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.kinetic.com.ph/cdn/shop/files/010-02809-82_3.jpg?v=1724310483" alt="Watch 4" />
+          <h3>Garmin Forerunner 965</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Garmin Forerunner 965: Advanced fitness and health tracking, GPS, long battery life')">i</button>
+          <h3>Garmin Forerunner 965</h3>
+          <p>$600</p>
+          <button class="buy-btn" onclick="buyProduct('Garmin Forerunner 965')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://in.amazfit.com/cdn/shop/files/20231023-181421_2048x2048_cadae7c0-d7be-45d4-92c1-19b4222f8926_750x750.jpg?v=1724580084" alt="Watch 5" />
+          <h3>Amazfit GTR 5 Pro</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Amazfit GTR 5 Pro: SpO2, heart rate, stress monitoring, affordable flagship, 16 GB')">i</button>
+          <h3>Amazfit GTR 5 Pro</h3>
+          <p>$250</p>
+          <button class="buy-btn" onclick="buyProduct('Amazfit GTR 5 Pro')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="airpods" class="section">
+  <h2>AirPods</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-pro-2-hero-select-202409_FV1_FMT_WHH?wid=752&hei=636&fmt=jpeg&qlt=90&.v=WTk1dTl5UTBnZXdKN2tua2pFb1hvQ3hmVXd6RnorM2pzUlRIKzNkUEN0UjUvWUFQTXRnUEZqWWRRU2d1WFJwZlcrN05qS3VEVG0zVXZGNUlPVjFnM0RNZGEwYVUyTzcvZlg1UkxwTzJQS1U4K1JOcE5YME4zSHVzMkxMK0ZjVTI" alt="AirPods 1" />
+          <h3>AirPods Pro</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('AirPods Pro: Active Noise Cancelation, Spatial Audio, MagSafe Charging')">i</button>
+          <h3>AirPods Pro</h3>
+          <p>$249</p>
+          <button class="buy-btn" onclick="buyProduct('AirPods Pro')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://sony.scene7.com/is/image/sonyglobalsolutions/00-9?$large360ViewerImage$" alt="AirPods 2"/>
+          <h3>Sony WF-1000XM5</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Sony WF-1000XM5: Industry-leading Noise Cancelation, High-res audio support, Quick charge: 5 min for 60 min playback')">i</button>
+          <h3>Sony WF-1000XM5</h3>
+          <p>$198</p>
+          <button class="buy-btn" onclick="buyProduct('Sony WF-1000XM5')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.soundscape.store/cdn/shop/files/SF_QCEB25_WHITE_PDP_ECOMM-GALLERY_IMG-1.webp?v=1726747189" alt="AirPods 3" />
+          <h3> Bose QuietComfort Earbuds</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert(' Bose QuietComfort Earbuds: Top-notch Noise Cancelation, Customizable EQ, Up to 6 hours battery, 18 with case')">i</button>
+          <h3> Bose QuietComfort Earbuds</h3>
+          <p>$299</p>
+          <button class="buy-btn" onclick="buyProduct(' Bose QuietComfort Earbuds')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://images.samsung.com/ie/galaxy-buds3-pro/feature/galaxy-buds3-pro-new-design-video-endframe-mo.jpg?imbypass=true" alt="AirPods 4" />
+          <h3>Samsung Galaxy Buds 3 Pro</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Samsung Galaxy Buds 3 Pro: Active Noise Cancelation, 360 Audio with head tracking, Up to 8 hours battery, 28 with case')">i</button>
+          <h3>Samsung Galaxy Buds 3 Pro</h3>
+          <p>$230</p>
+          <button class="buy-btn" onclick="buyProduct('Samsung Galaxy Buds 3 Pro')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://m.media-amazon.com/images/I/61MIMgVd+pL.UF350,350_QL50.jpg" alt="AirPods 5" />
+          <h3>Google Pixel Buds Pro</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Google Pixel Buds Pro: Active Noise Cancelation, Transparency mode, Up to 7 hours battery, 20 with case')">i</button>
+          <h3>Google Pixel Buds Pro</h3>
+          <p>$199</p>
+          <button class="buy-btn" onclick="buyProduct('Google Pixel Buds Pro')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cameras" class="section">
+  <h2>Cameras</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://m.media-amazon.com/images/I/71BMrvcTwJL.jpg" alt="Canon EOS R6" />
+          <h3>Canon EOS R6</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Canon EOS R6: 20MP Full-Frame, 12fps continuous shooting, 4K video recording')">i</button>
+          <h3>Canon EOS R6</h3>
+          <p>$2,499</p>
+          <button class="buy-btn" onclick="buyProduct('Canon EOS R6')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://m.media-amazon.com/images/I/71B2ciyPrdL.jpg" alt="Fujifilm X-T5" />
+          <h3>Fujifilm X-T5</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Fujifilm X-T5: 40MP APS-C sensor, 15fps burst shooting, 6.2K video')">i</button>
+          <h3>Fujifilm X-T5</h3>
+          <p>$1,699</p>
+          <button class="buy-btn" onclick="buyProduct('Fujifilm X-T5')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://d1ncau8tqf99kp.cloudfront.net/converted/92661_original_local_1200x1050_v3_converted.webp" alt="Sony Alpha A7 IV" />
+          <h3>Sony Alpha A7 IV</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Sony Alpha A7 IV: 33MP Full-Frame, 10fps continuous, 4K video recording')">i</button>
+          <h3>Sony Alpha A7 IV</h3>
+          <p>$2,499</p>
+          <button class="buy-btn" onclick="buyProduct('Sony Alpha A7 IV')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  <div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="https://m.media-amazon.com/images/I/81WtQ64-SOL.jpg" alt="Nikon D850 DSLR" />
+      <h3>Nikon D850 DSLR</h3>
+    </div>
+    <div class="flip-card-back">
+      <button class="info-btn" onclick="alert('Nikon D850: 45.7MP Full-Frame, 7fps continuous shooting, 4K UHD video')">i</button>
+      <h3>Nikon D850 DSLR</h3>
+      <p>$2,799</p>
+      <button class="buy-btn" onclick="buyProduct('Nikon D850 DSLR')">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <img src="https://na.panasonic.com/hs-fs/hubfs/LUMIX%20GH6%20(1).jpg?width=700&height=432&name=LUMIX%20GH6%20(1).jpg" alt="Panasonic Lumix GH6" />
+      <h3>Panasonic Lumix GH6</h3>
+    </div>
+    <div class="flip-card-back">
+      <button class="info-btn" onclick="alert('Panasonic Lumix GH6: 25.2MP Micro Four Thirds, 14fps burst, 5.7K video recording')">i</button>
+      <h3>Panasonic Lumix GH6</h3>
+      <p>$2,199</p>
+      <button class="buy-btn" onclick="buyProduct('Panasonic Lumix GH6')">Buy Now</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+<section id="air-conditioners" class="section">
+  <h2>Air Conditioners</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.lg.com/content/dam/channel/wcms/in/split-ac/gallery/us-q19ynze1/gallery/US-Q19YNZE-split-ac-right-view-DZ-03.jpg/_jcr_content/renditions/thum-1600x1062.jpeg" alt="LG 1.5 Ton AC" />
+          <h3>LG 1.5 Ton Inverter AC</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('LG 1.5 Ton Inverter AC: 5 Star Energy Rating, Dual Inverter Compressor, Low Noise, Copper Condenser')">i</button>
+          <h3>LG 1.5 Ton Inverter AC</h3>
+          <p>$520</p>
+          <button class="buy-btn" onclick="buyProduct('LG 1.5 Ton Inverter AC')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://images.samsung.com/is/image/samsung/in-split-ac-ar18ty5qawk-ar18ty5qawknna-frontwhite-205287962?$624_624_PNG$" alt="Samsung 1.5 Ton AC" />
+          <h3>Samsung 1.5 Ton AR18TY5QAWK</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Samsung 1.5 Ton AC: 5 Star, Digital Inverter Compressor, Anti-Corrosive Blue Fin, Triple Protection')">i</button>
+          <h3>Samsung 1.5 Ton AR18TY5QAWK</h3>
+          <p>$550</p>
+          <button class="buy-btn" onclick="buyProduct('Samsung 1.5 Ton AR18TY5QAWK')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://m.media-amazon.com/images/I/61JI7Ei1JgL.jpg" alt="Voltas 1.5 Ton AC" />
+          <h3>Voltas 1.5 Ton 183 VP</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Voltas 1.5 Ton AC: 5 Star BEE Rating, High Ambient Cooling, Copper Condenser')">i</button>
+          <h3>Voltas 1.5 Ton 183 VP</h3>
+          <p>$480</p>
+          <button class="buy-btn" onclick="buyProduct('Voltas 1.5 Ton 183 VP')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://buy.hitachiaircon.in/images/products/17108471245617950.png" alt="Hitachi 1.5 Ton AC" />
+          <h3>Hitachi 1.5 Ton Split AC</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Hitachi 1.5 Ton AC: 5 Star Energy Rating, R32 Refrigerant, Anti-Dust Filter')">i</button>
+          <h3>Hitachi 1.5 Ton Split AC</h3>
+          <p>$600</p>
+          <button class="buy-btn" onclick="buyProduct('Hitachi 1.5 Ton Split AC')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://consumer.bluestarindia.com/cdn/shop/files/ic8018dcuhdavs_gallery-images-01_3_14.png?v=1721417973" alt="Blue Star 1.5 Ton AC" />
+          <h3>Blue Star 1.5 Ton Split AC</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Blue Star 1.5 Ton AC: 5 Star, Eco-friendly Refrigerant, High Cooling Capacity')">i</button>
+          <h3>Blue Star 1.5 Ton Split AC</h3>
+          <p>$530</p>
+          <button class="buy-btn" onclick="buyProduct('Blue Star 1.5 Ton Split AC')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="tvs" class="section">
+  <h2>Televisions</h2>
+  <div class="product-grid">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.lg.com/content/dam/channel/wcms/uk/images/tvs/OLED55CX6LA_AEK_EEUK_UK_C/gallery/1600-1-01.jpg" alt="TV 1" />
+          <h3>LG OLED CX</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('LG OLED CX: 55-inch 4K UHD, Dolby Vision, Smart TV')">i</button>
+          <h3>LG OLED CX</h3>
+          <p>$1299</p>
+          <button class="buy-btn" onclick="buyProduct('LG OLED CX')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://media.flixcar.com/webp/synd-asset/Samsung-329490279-ca-oled-s95f-qn55s95fafxzc-545269681--Download-Source--zoom.png" alt="TV 2" />
+          <h3>Samsung S95F OLED TV</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Samsung S95F OLED TV: 42-inch 4K UHD, Dolby Vision, Smart TV with Tizen OS')">i</button>
+          <h3>Samsung S95F OLED TV</h3>
+          <p>$1800</p>
+          <button class="buy-btn" onclick="buyProduct('Samsung S95F OLED TV')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://media.assettype.com/deccanherald%2Fimport%2Fsites%2Fdh%2Ffiles%2Farticle_images%2FSony%20BRAVIA%20XR%20X95L%20Mini%20LED%20series.jpg?w=undefined" alt="TV 3" />
+          <h3>Sony X95L Mini LED TV</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Sony X95L Mini LED TV: 65-inch 4K HDR Google TV interface, Smart TV')">i</button>
+          <h3>Sony X95L Mini LED TV</h3>
+          <p>$1500</p>
+          <button class="buy-btn" onclick="buyProduct('Sony X95L Mini LED TV')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.hdtvandelectronics.com/files/image/attachment/36614/preview_55Q7809_3.jpg" alt="TV 4" />
+          <h3>Hisense U8H Quantum Dot TV</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('Hisense U8H Quantum Dot TV: 65-inch 4K UHD with HDR support, Android TV platform, Android TV platform')">i</button>
+          <h3>Hisense U8H Quantum Dot TV</h3>
+          <p>$1100</p>
+          <button class="buy-btn" onclick="buyProduct('Hisense U8H Quantum Dot TV')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://www.tcl.com/usca/content/dam/tcl/product/home-theater/6-series/super-bowl-screen-fill/85R655_NFL_0000s_0002_65R655-AngLt-copy.png" alt="TV 5" />
+          <h3>TCL 6-Series R655 (2023)</h3>
+        </div>
+        <div class="flip-card-back">
+          <button class="info-btn" onclick="alert('TCL 6-Series R655 (2023): 55-inch 4K HDR with Dolby Vision, Roku Smart TV, HDMI 2.1 ports for next-gen gaming')">i</button>
+          <h3>TCL 6-Series R655 (2023)</h3>
+          <p>$1000</p>
+          <button class="buy-btn" onclick="buyProduct('TCL 6-Series R655 (2023)')">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <footer>
+    <p>&copy; 2025 ElectroMart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function buyProduct(productName) {
+      alert('Redirecting to checkout for ' + productName);
+    }
+
+    function searchProducts(query) {
+      query = query.toLowerCase();
+      const cards = document.querySelectorAll('.flip-card');
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? 'block' : 'none';
+      });
+    }
+    window.addEventListener('scroll', function () {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+  </script>
+</body>
+</html>

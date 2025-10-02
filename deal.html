@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>New Arrivals & Deals - ElectroMart</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      line-height: 1.6;
+    }
+
+ /* Import font at top of CSS file */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: transparent;
+  padding: 15px 0;
+  z-index: 1000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #00bcd4;
+  transform: translateY(-2px);
+}
+
+/* Scroll effect */
+nav.scrolled {
+  background-color: #222;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+    /* Hero Section */
+    .hero {
+      padding: 120px 20px 60px;
+      background: linear-gradient(to right, #1976d2, #64b5f6);
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+    /* Product Section */
+    .product-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .product-section h2 {
+      font-size: 2rem;
+      color: #1976d2;
+      margin-bottom: 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #222;
+    }
+
+    .product-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card.deal {
+      border: 2px solid #ff5722;
+    }
+    /* Footer */
+footer {
+  background-color: #222;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li><a href="product.html">Product</a></li>
+      <li><a href="new-deals.html" class="active">New Arrivals & Deals</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>New Arrivals & Deals</h1>
+    <p>Explore the latest gadgets and hottest discounts at ElectroMart</p>
+  </section>
+
+  <section class="product-section">
+    <h2>🆕 New Arrivals</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25626687/DSC08433.jpg?quality=90&strip=all&crop=16.675%2C0%2C66.65%2C100&w=2400" alt="Smartphone">
+        <h3>Iphone 16</h3>
+        <p>Ultra-fast 5G | 108MP Camera | 5000mAh Battery</p>
+      </div>
+      <div class="product-card">
+        <img src="https://images.moneycontrol.com/static-mcnews/2025/05/20250520100712_honor.jpeg?impolicy=website&width=770&height=431" alt="Laptop">
+        <h3>Huawei MateBook Fold Ultimate laptop</h3>
+        <p>Sleek design, powerful performance for professionals</p>
+      </div>
+      <div class="product-card">
+        <img src="https://prod4-sprcdn-assets.sprinklr.com/200052/427d0d72-8cde-47ab-a3b3-bd51d3c291a4-247753684/boAt-Wave-Call-2-Smart-Watch-w.png" alt="Smartwatch">
+        <h3>boAt-Wave-Call-2-Smart-Watch-w</h3>
+        <p>Track health, messages, and more with style</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h2>🔥 Hot Deals</h2>
+    <div class="product-grid">
+      <div class="product-card deal">
+        <img src="https://images.samsung.com/is/image/samsung/p6pim/in/qa50qn90caklxl/gallery/in-qled-qn90c-qa50qn90caklxl-535864698?$684_547_PNG$" alt="TV">
+        <h3>NeoVision 50" 4K TV</h3>
+        <p><strong>Now $2999</strong> <br/> (MRP ₹42,999)</p>
+      </div>
+      <div class="product-card deal">
+        <img src="https://i5.walmartimages.com/seo/Picun-F5-ANC-Wireless-Headphones-Bluetooth-5-4-Low-Latency-35dB-Noise-Cancellation-Electronic-Connection-Hi-Fi-Audio-Custom-EQ-Comfortable-Travel-Wor_263a39de-460e-4083-96be-ba376629407e.39047bc0fcfdaf0c7daf1b67805dfc4a.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF" alt="Headphones">
+        <h3>Picun F5 ANC Wireless Headphones</h3>
+        <p><strong>Flat 40% Off</strong> - Noise cancellation + 30hr battery</p>
+      </div>
+      <div class="product-card deal">
+        <img src="https://media.tatacroma.com/Croma%20Assets/Large%20Appliances/Air%20Conditioner/Images/250239_0_wubr40.png" alt="AC">
+        <h3>Voltas Executive 1.5 Ton 5 Star Inverter Split AC</h3>
+        <p><strong>₹1999</strong> - Smart cooling with inverter tech</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>&copy; 2025 ElectroMart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function () {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+    </script>
+
+</body>
+</html>
