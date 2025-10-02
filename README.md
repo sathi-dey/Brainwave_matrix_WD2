@@ -14,7 +14,7 @@ It is built with **HTML, CSS, and JavaScript** to showcase electronic products w
 ---
 
 ## 🌐 Live Demo
-🔗 [View Project Here](https://your-username.github.io/electromart/)  
+🔗 [View Project Here](https://sathi-dey.github.io/Brainwave_matrix_WD2/)  
 
 
 ---
